@@ -1,0 +1,26 @@
+{
+  "modules": [
+    "LadderBase",
+    "LadderPath",
+    "LadderLower",
+    "LadderForest",
+    "LadderUpper",
+    "LadderParent",
+    "Ladder",
+    "LadderGrid",
+    "Contract",
+    "Audit"
+  ],
+  "public_declarations": 92,
+  "fresh_original_build": true,
+  "external_packages": "prebuilt, pinned Git revisions",
+  "replay": "leanchecker from imports",
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "parser_controls": "valid multiline and no-axiom, forbidden, truncated, missing, duplicate",
+  "inputs": "420b7e29b9354bb14efb782f9476d6155e8fb719d1b6fd0ab4c0ddf8f67d488e",
+  "finished": "2026-12-27T06:09:00.426615+00:00"
+}

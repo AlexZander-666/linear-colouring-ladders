@@ -1,0 +1,350 @@
+{
+  "Ladder.Adj": [],
+  "Ladder.Colourable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.EqualityClaim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.ExactClaim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Fits": [],
+  "Ladder.Forest": [],
+  "Ladder.Forest.closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.parent": [],
+  "Ladder.Forest.parentExists": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.parentUnique": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.pathTop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.toColourable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.toGrid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Forest.toParent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.GraphColourable": [],
+  "Ladder.GraphForest": [],
+  "Ladder.Linear": [],
+  "Ladder.Linear.onRoute": [
+    "propext"
+  ],
+  "Ladder.Linear.restrict": [],
+  "Ladder.ParentForest": [],
+  "Ladder.ParentForest.allLevels": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.ParentForest.comparable": [],
+  "Ladder.ParentForest.order": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.ParentForest.toAncestor": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.ProductGrid": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Route": [],
+  "Ladder.Route.change": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Route.join": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Route.single": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Rows": [],
+  "Ladder.Rows.mirror": [
+    "propext"
+  ],
+  "Ladder.Rows.rev": [],
+  "Ladder.Saves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.Supported": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.U": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.V": [],
+  "Ladder.band": [],
+  "Ladder.baseBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.bridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.column": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.dec_enc": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.decode": [
+    "propext"
+  ],
+  "Ladder.decode_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.enc_dec": [
+    "propext"
+  ],
+  "Ladder.encode": [],
+  "Ladder.encode_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.encode_inj": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.encoded": [
+    "propext"
+  ],
+  "Ladder.evenStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.exactValues": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.extraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.forestUnion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.fromGrid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.fullRun": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.graft": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.graphDepth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.graphLinear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.grid_equality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.hasOther": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.inBand": [],
+  "Ladder.isolated": [],
+  "Ladder.ladder_equality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.ladder_parent_equality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.linearNumber": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.oddStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.oneBridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.oneColumn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.opposite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.optima": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.pad": [],
+  "Ladder.parentDepth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.parentDepth_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.parent_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.productColouring": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.productLower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.productValues": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.punctured": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.raiseHeight": [],
+  "Ladder.reducePalette": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.rowsExist": [
+    "propext"
+  ],
+  "Ladder.stepEdge": [],
+  "Ladder.supported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.transportChain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.traverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.treeDepth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.twoColumns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.twoSingles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.u_one": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.u_step": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.u_two": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Ladder.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

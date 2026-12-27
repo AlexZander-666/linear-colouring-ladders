@@ -1,0 +1,363 @@
+@[reducible] def Ladder.V : Type :=
+ℕ × Bool
+Ladder.V : Type
+'Ladder.V' does not depend on any axioms
+def Ladder.band : ℕ → ℕ → Set Ladder.V :=
+fun a n => {v | a ≤ v.1 ∧ v.1 < a + n}
+Ladder.band (a n : ℕ) : Set Ladder.V
+'Ladder.band' does not depend on any axioms
+Ladder.inBand {v : Ladder.V} {a n : ℕ} : v ∈ Ladder.band a n ↔ a ≤ v.1 ∧ v.1 < a + n
+'Ladder.inBand' does not depend on any axioms
+def Ladder.Adj : Ladder.V → Ladder.V → Prop :=
+fun v w => v.1 = w.1 ∧ v.2 ≠ w.2 ∨ (v.1 + 1 = w.1 ∨ w.1 + 1 = v.1) ∧ v.2 = w.2
+Ladder.Adj (v w : Ladder.V) : Prop
+'Ladder.Adj' does not depend on any axioms
+def Ladder.Linear : Set Ladder.V → (Ladder.V → ℕ) → Prop :=
+fun D c =>
+  ∀ (p : List Ladder.V),
+    p ≠ [] → p.Nodup → List.IsChain Ladder.Adj p → (∀ x ∈ p, x ∈ D) → ∃ x ∈ p, ∀ y ∈ p, c y = c x → y = x
+Ladder.Linear (D : Set Ladder.V) (c : Ladder.V → ℕ) : Prop
+'Ladder.Linear' does not depend on any axioms
+def Ladder.Colourable : Set Ladder.V → ℕ → Prop :=
+fun D q => ∃ c S, Ladder.Linear D c ∧ (∀ x ∈ D, c x ∈ S) ∧ S.card ≤ q
+Ladder.Colourable (D : Set Ladder.V) (q : ℕ) : Prop
+'Ladder.Colourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.linearNumber : Set Ladder.V → ℕ :=
+fun D => sInf {q | Ladder.Colourable D q}
+Ladder.linearNumber (D : Set Ladder.V) : ℕ
+'Ladder.linearNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Ladder.Forest (D : Set Ladder.V) (h : ℕ) : Type
+number of parameters: 2
+fields:
+  Ladder.Forest.anc : Ladder.V → Ladder.V → Prop
+  Ladder.Forest.lev : Ladder.V → ℕ
+  Ladder.Forest.refl : ∀ x ∈ D, self.anc x x
+  Ladder.Forest.trans : ∀ x ∈ D, ∀ y ∈ D, ∀ z ∈ D, self.anc x y → self.anc y z → self.anc x z
+  Ladder.Forest.chain : ∀ x ∈ D, ∀ y ∈ D, ∀ z ∈ D, self.anc x z → self.anc y z → self.anc x y ∨ self.anc y x
+  Ladder.Forest.strict : ∀ x ∈ D, ∀ y ∈ D, self.anc x y → x ≠ y → self.lev x < self.lev y
+  Ladder.Forest.levels : ∀ y ∈ D, ∀ i < self.lev y, ∃ x ∈ D, self.anc x y ∧ self.lev x = i
+  Ladder.Forest.height : ∀ x ∈ D, self.lev x < h
+  Ladder.Forest.edges : ∀ x ∈ D, ∀ y ∈ D, Ladder.Adj x y → self.anc x y ∨ self.anc y x
+constructor:
+  Ladder.Forest.mk {D : Set Ladder.V} {h : ℕ} (anc : Ladder.V → Ladder.V → Prop) (lev : Ladder.V → ℕ)
+    (refl : ∀ x ∈ D, anc x x) (trans : ∀ x ∈ D, ∀ y ∈ D, ∀ z ∈ D, anc x y → anc y z → anc x z)
+    (chain : ∀ x ∈ D, ∀ y ∈ D, ∀ z ∈ D, anc x z → anc y z → anc x y ∨ anc y x)
+    (strict : ∀ x ∈ D, ∀ y ∈ D, anc x y → x ≠ y → lev x < lev y)
+    (levels : ∀ y ∈ D, ∀ i < lev y, ∃ x ∈ D, anc x y ∧ lev x = i) (height : ∀ x ∈ D, lev x < h)
+    (edges : ∀ x ∈ D, ∀ y ∈ D, Ladder.Adj x y → anc x y ∨ anc y x) : Ladder.Forest D h
+Ladder.Forest (D : Set Ladder.V) (h : ℕ) : Type
+'Ladder.Forest' does not depend on any axioms
+def Ladder.treeDepth : Set Ladder.V → ℕ :=
+fun D => sInf {h | Nonempty (Ladder.Forest D h)}
+Ladder.treeDepth (D : Set Ladder.V) : ℕ
+'Ladder.treeDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[irreducible] def Ladder.U : ℕ → ℕ :=
+WellFounded.Nat.fix (fun x => x) fun n a =>
+  if h : n = 0 then 0 else if h : n = 1 then 2 else if h : n = 2 then 3 else a ((n - 1) / 2) ⋯ + 2
+Ladder.U (n : ℕ) : ℕ
+'Ladder.U' depends on axioms: [propext, Quot.sound]
+Ladder.u_one : Ladder.U 1 = 2
+'Ladder.u_one' depends on axioms: [propext, Quot.sound]
+Ladder.u_two : Ladder.U 2 = 3
+'Ladder.u_two' depends on axioms: [propext, Quot.sound]
+Ladder.u_step {n m : ℕ} (hm : 0 < m) (hn : n = 2 * m + 1 ∨ n = 2 * m + 2) : Ladder.U n = Ladder.U m + 2
+'Ladder.u_step' depends on axioms: [propext, Quot.sound]
+Ladder.Linear.restrict {D E : Set Ladder.V} {c : Ladder.V → ℕ} (h : Ladder.Linear D c) (s : E ⊆ D) : Ladder.Linear E c
+'Ladder.Linear.restrict' does not depend on any axioms
+Ladder.Forest.pathTop {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) (p : List Ladder.V) (ne : p ≠ [])
+  (ch : List.IsChain Ladder.Adj p) (inside : ∀ x ∈ p, x ∈ D) : ∃ x ∈ p, ∀ y ∈ p, f.anc x y
+'Ladder.Forest.pathTop' depends on axioms: [propext, Quot.sound]
+Ladder.Forest.toColourable {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) : Ladder.Colourable D h
+'Ladder.Forest.toColourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Route : Set Ladder.V → Ladder.V → Ladder.V → Prop :=
+fun D u v =>
+  ∃ p, p.Nodup ∧ List.IsChain Ladder.Adj p ∧ p.head? = some u ∧ p.getLast? = some v ∧ ∀ (z : Ladder.V), z ∈ p ↔ z ∈ D
+Ladder.Route (D : Set Ladder.V) (u v : Ladder.V) : Prop
+'Ladder.Route' does not depend on any axioms
+Ladder.Route.join {A B D : Set Ladder.V} {u v w x : Ladder.V} (f : Ladder.Route A u v) (g : Ladder.Route B w x)
+  (edge : Ladder.Adj v w) (separate : ∀ z ∈ A, z ∉ B) (cover : ∀ (z : Ladder.V), z ∈ D ↔ z ∈ A ∨ z ∈ B) :
+  Ladder.Route D u x
+'Ladder.Route.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.Route.single (x : Ladder.V) : Ladder.Route {x} x x
+'Ladder.Route.single' depends on axioms: [propext, Quot.sound]
+Ladder.Route.change {D E : Set Ladder.V} {x y : Ladder.V} (h : Ladder.Route D x y)
+  (he : ∀ (v : Ladder.V), v ∈ E ↔ v ∈ D) : Ladder.Route E x y
+'Ladder.Route.change' depends on axioms: [propext, Quot.sound]
+Ladder.column (a : ℕ) (r : Bool) : Ladder.Route (Ladder.band a 1) (a, r) (a, !r)
+'Ladder.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.stepEdge {a b : ℕ} (eq : a + 1 = b) (r : Bool) : Ladder.Adj (a, r) (b, r)
+'Ladder.stepEdge' does not depend on any axioms
+Ladder.fullRun (a k : ℕ) (r : Bool) : ∃ s, Ladder.Route (Ladder.band a (k + 1)) (a, r) (a + k, s)
+'Ladder.fullRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.punctured (a k : ℕ) (e : Ladder.V) : ∃ r s, Ladder.Route (Ladder.band a (k + 1) \ {e}) (a, r) (a + k, s)
+'Ladder.punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.oneBridge (a : ℕ) (r s : Bool) : ∃ D ⊆ Ladder.band a 1, Ladder.Route D (a, r) (a, s)
+'Ladder.oneBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.bridge {d : ℕ} (hd : d = 1 ∨ d = 2) (a : ℕ) (r s : Bool) :
+  ∃ D ⊆ Ladder.band a d, Ladder.Route D (a, r) (a + d - 1, s)
+'Ladder.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.Linear.onRoute {E D : Set Ladder.V} {u v : Ladder.V} {c : Ladder.V → ℕ} (lin : Ladder.Linear E c) (sub : D ⊆ E)
+  (rt : Ladder.Route D u v) : ∃ x ∈ D, ∀ y ∈ D, c y = c x → y = x
+'Ladder.Linear.onRoute' depends on axioms: [propext]
+Ladder.twoSingles {a n : ℕ} (hn : 0 < n) {c : Ladder.V → ℕ} (lin : Ladder.Linear (Ladder.band a n) c) :
+  ∃ x ∈ Ladder.band a n,
+    ∃ y ∈ Ladder.band a n,
+      c x ≠ c y ∧ (∀ z ∈ Ladder.band a n, c z = c x → z = x) ∧ ∀ z ∈ Ladder.band a n, c z = c y → z = y
+'Ladder.twoSingles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.traverse {a m b n d : ℕ} (hm : 0 < m) (hd : d = 1 ∨ d = 2) (hb : b = a + m + d) (hn : n = 2 * m + d)
+  (x y : Ladder.V) (hx : x ∈ Ladder.band a m) (hy : y ∈ Ladder.band b m) :
+  ∃ D ⊆ Ladder.band a n,
+    x ∉ D ∧ y ∉ D ∧ Ladder.band a m \ {x} ⊆ D ∧ Ladder.band b m \ {y} ⊆ D ∧ ∃ u v, Ladder.Route D u v
+'Ladder.traverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Saves : Set Ladder.V → (Ladder.V → ℕ) → Finset ℕ → Prop :=
+fun D c S => ∃ i ∈ S, ∃ j ∈ S, i ≠ j ∧ (∀ v ∈ D, c v ≠ i) ∧ ∀ v ∈ D, c v ≠ j
+Ladder.Saves (D : Set Ladder.V) (c : Ladder.V → ℕ) (S : Finset ℕ) : Prop
+'Ladder.Saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.hasOther {D : Set Ladder.V} {c : Ladder.V → ℕ} {S : Finset ℕ} (bad : ¬Ladder.Saves D c S) {i j : ℕ} (hi : i ∈ S)
+  (hj : j ∈ S) (hne : j ≠ i) (miss : ∀ v ∈ D, c v ≠ i) : ∃ v ∈ D, c v = j
+'Ladder.hasOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.opposite {a m b n d : ℕ} (hm : 0 < m) (hd : d = 1 ∨ d = 2) (hb : b = a + m + d) (hn : n = 2 * m + d)
+  {c : Ladder.V → ℕ} {S : Finset ℕ} (lin : Ladder.Linear (Ladder.band a n) c) (uses : ∀ v ∈ Ladder.band a n, c v ∈ S)
+  (l : ¬Ladder.Saves (Ladder.band a m) c S) (r : ¬Ladder.Saves (Ladder.band b m) c S) {x y : Ladder.V}
+  (hx : x ∈ Ladder.band a m) (hy : y ∈ Ladder.band b m) (ux : ∀ z ∈ Ladder.band a n, c z = c x → z = x)
+  (uy : ∀ z ∈ Ladder.band a n, c z = c y → z = y) : False
+'Ladder.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.extraction {a m b n d : ℕ} (hm : 0 < m) (hd : d = 1 ∨ d = 2) (hb : b = a + m + d) (hn : n = 2 * m + d)
+  {c : Ladder.V → ℕ} {S : Finset ℕ} (lin : Ladder.Linear (Ladder.band a n) c) (uses : ∀ v ∈ Ladder.band a n, c v ∈ S) :
+  Ladder.Saves (Ladder.band a m) c S ∨ Ladder.Saves (Ladder.band b m) c S
+'Ladder.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.reducePalette {D : Set Ladder.V} {S : Finset ℕ} {c : Ladder.V → ℕ} (saves : Ladder.Saves D c S)
+  (uses : ∀ v ∈ D, c v ∈ S) : ∃ T, T.card + 2 = S.card ∧ ∀ v ∈ D, c v ∈ T
+'Ladder.reducePalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.baseBound {a n : ℕ} (hn : 0 < n) (small : n ≤ 2) {c : Ladder.V → ℕ} {S : Finset ℕ}
+  (lin : Ladder.Linear (Ladder.band a n) c) (uses : ∀ v ∈ Ladder.band a n, c v ∈ S) : Ladder.U n ≤ S.card
+'Ladder.baseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.lower {n : ℕ} (hn : 0 < n) (a : ℕ) (c : Ladder.V → ℕ) (S : Finset ℕ) (lin : Ladder.Linear (Ladder.band a n) c)
+  (uses : ∀ v ∈ Ladder.band a n, c v ∈ S) : Ladder.U n ≤ S.card
+'Ladder.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Ladder.Fits : Set Ladder.V → ℕ → Prop :=
+fun D h => Nonempty (Ladder.Forest D h)
+Ladder.Fits (D : Set Ladder.V) (h : ℕ) : Prop
+'Ladder.Fits' does not depend on any axioms
+Ladder.isolated {D : Set Ladder.V} {h : ℕ} (pos : 0 < h) (no : ∀ x ∈ D, ∀ y ∈ D, ¬Ladder.Adj x y) : Ladder.Fits D h
+'Ladder.isolated' does not depend on any axioms
+Ladder.raiseHeight {D : Set Ladder.V} {h : ℕ} (w : Ladder.Fits D h) : Ladder.Fits D (h + 1)
+'Ladder.raiseHeight' does not depend on any axioms
+Ladder.graft {D : Set Ladder.V} {h : ℕ} (r : Ladder.V) (w : Ladder.Fits (D \ {r}) h) : Ladder.Fits D (h + 1)
+'Ladder.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.forestUnion {D : Set Ladder.V} {h : ℕ} (P : Ladder.V → Prop)
+  (no : ∀ x ∈ D, ∀ y ∈ D, Ladder.Adj x y → (P x ↔ P y)) (left : Ladder.Fits {v | v ∈ D ∧ P v} h)
+  (right : Ladder.Fits {v | v ∈ D ∧ ¬P v} h) : Ladder.Fits D h
+'Ladder.forestUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.pad : ℕ → ℕ → Bool → Bool → Set Ladder.V :=
+fun a n r s => {v | v.1 + 1 = a ∧ v.2 = r ∨ a ≤ v.1 ∧ v.1 < a + n ∨ v.1 = a + n ∧ v.2 = s}
+Ladder.pad (a n : ℕ) (r s : Bool) : Set Ladder.V
+'Ladder.pad' does not depend on any axioms
+def Ladder.Rows : ℕ → Bool → Bool → Prop :=
+fun n r s => r = s ↔ n % 2 = 1
+Ladder.Rows (n : ℕ) (r s : Bool) : Prop
+'Ladder.Rows' does not depend on any axioms
+Ladder.rowsExist (n : ℕ) (r : Bool) : ∃ s, Ladder.Rows n r s
+'Ladder.rowsExist' depends on axioms: [propext]
+Ladder.Rows.rev {n : ℕ} {r s : Bool} (h : Ladder.Rows n r s) : Ladder.Rows n s r
+'Ladder.Rows.rev' does not depend on any axioms
+Ladder.Rows.mirror {n : ℕ} {r s : Bool} (h : Ladder.Rows n r s) : Ladder.Rows n (!s) !r
+'Ladder.Rows.mirror' depends on axioms: [propext]
+Ladder.oneColumn {a : ℕ} {r : Bool} {D : Set Ladder.V} (sub : D ⊆ Ladder.pad a 1 r r) : Ladder.Fits D 2
+'Ladder.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.twoColumns {a : ℕ} {r : Bool} {D : Set Ladder.V} (sub : D ⊆ Ladder.pad a 2 r !r) : Ladder.Fits D 3
+'Ladder.twoColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Supported : ℕ → Prop :=
+fun n => ∀ (a : ℕ) (r s : Bool), Ladder.Rows n r s → ∀ D ⊆ Ladder.pad a n r s, Ladder.Fits D (Ladder.U n)
+Ladder.Supported (n : ℕ) : Prop
+'Ladder.Supported' depends on axioms: [propext, Quot.sound]
+Ladder.oddStep {m : ℕ} (hm : 0 < m) (ih : Ladder.Supported m) : Ladder.Supported (2 * m + 1)
+'Ladder.oddStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.evenStep {m : ℕ} (hm : 0 < m) (ih : Ladder.Supported m) : Ladder.Supported (2 * m + 2)
+'Ladder.evenStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.supported {n : ℕ} (hn : 0 < n) : Ladder.Supported n
+'Ladder.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.upper {n : ℕ} (hn : 0 < n) (a : ℕ) : Ladder.Fits (Ladder.band a n) (Ladder.U n)
+'Ladder.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Ladder.ParentForest (D : Set Ladder.V) (h : ℕ) : Type
+number of parameters: 2
+fields:
+  Ladder.ParentForest.edge : Ladder.V → Ladder.V → Prop
+  Ladder.ParentForest.lev : Ladder.V → ℕ
+  Ladder.ParentForest.inside : ∀ (x y : Ladder.V), self.edge x y → x ∈ D ∧ y ∈ D
+  Ladder.ParentForest.one : ∀ (x y z : Ladder.V), self.edge x z → self.edge y z → x = y
+  Ladder.ParentForest.step : ∀ (x y : Ladder.V), self.edge x y → self.lev x + 1 = self.lev y
+  Ladder.ParentForest.prev : ∀ y ∈ D, 0 < self.lev y → ∃ x, self.edge x y
+  Ladder.ParentForest.height : ∀ x ∈ D, self.lev x < h
+  Ladder.ParentForest.covers : ∀ x ∈ D,
+      ∀ y ∈ D, Ladder.Adj x y → Relation.ReflTransGen self.edge x y ∨ Relation.ReflTransGen self.edge y x
+constructor:
+  Ladder.ParentForest.mk {D : Set Ladder.V} {h : ℕ} (edge : Ladder.V → Ladder.V → Prop) (lev : Ladder.V → ℕ)
+    (inside : ∀ (x y : Ladder.V), edge x y → x ∈ D ∧ y ∈ D) (one : ∀ (x y z : Ladder.V), edge x z → edge y z → x = y)
+    (step : ∀ (x y : Ladder.V), edge x y → lev x + 1 = lev y) (prev : ∀ y ∈ D, 0 < lev y → ∃ x, edge x y)
+    (height : ∀ x ∈ D, lev x < h)
+    (covers : ∀ x ∈ D, ∀ y ∈ D, Ladder.Adj x y → Relation.ReflTransGen edge x y ∨ Relation.ReflTransGen edge y x) :
+    Ladder.ParentForest D h
+Ladder.ParentForest (D : Set Ladder.V) (h : ℕ) : Type
+'Ladder.ParentForest' does not depend on any axioms
+def Ladder.parentDepth : Set Ladder.V → ℕ :=
+fun D => sInf {h | Nonempty (Ladder.ParentForest D h)}
+Ladder.parentDepth (D : Set Ladder.V) : ℕ
+'Ladder.parentDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Forest.parent : {D : Set Ladder.V} → {h : ℕ} → Ladder.Forest D h → Ladder.V → Ladder.V → Prop :=
+fun {D} {h} f x y => x ∈ D ∧ y ∈ D ∧ f.anc x y ∧ f.lev x + 1 = f.lev y
+Ladder.Forest.parent {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) (x y : Ladder.V) : Prop
+'Ladder.Forest.parent' does not depend on any axioms
+Ladder.Forest.parentUnique {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) (x y z : Ladder.V) (xz : f.parent x z)
+  (yz : f.parent y z) : x = y
+'Ladder.Forest.parentUnique' depends on axioms: [propext, Quot.sound]
+Ladder.Forest.parentExists {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) (y : Ladder.V) (hy : y ∈ D)
+  (pos : 0 < f.lev y) : ∃ x, f.parent x y
+'Ladder.Forest.parentExists' depends on axioms: [propext, Quot.sound]
+Ladder.Forest.closure {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) (x : Ladder.V) (hx : x ∈ D) (y : Ladder.V)
+  (hy : y ∈ D) : f.anc x y ↔ Relation.ReflTransGen f.parent x y
+'Ladder.Forest.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Forest.toParent : {D : Set Ladder.V} → {h : ℕ} → Ladder.Forest D h → Ladder.ParentForest D h :=
+fun {D} {h} f =>
+  { edge := f.parent, lev := f.lev, inside := ⋯, one := ⋯, step := ⋯, prev := ⋯, height := ⋯, covers := ⋯ }
+Ladder.Forest.toParent {D : Set Ladder.V} {h : ℕ} (f : Ladder.Forest D h) : Ladder.ParentForest D h
+'Ladder.Forest.toParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.ParentForest.order {D : Set Ladder.V} {h : ℕ} (f : Ladder.ParentForest D h) {x y : Ladder.V}
+  (r : Relation.ReflTransGen f.edge x y) : x = y ∨ f.lev x < f.lev y
+'Ladder.ParentForest.order' depends on axioms: [propext, Quot.sound]
+Ladder.ParentForest.comparable {D : Set Ladder.V} {h : ℕ} (f : Ladder.ParentForest D h) {x y z : Ladder.V}
+  (xz : Relation.ReflTransGen f.edge x z) (yz : Relation.ReflTransGen f.edge y z) :
+  Relation.ReflTransGen f.edge x y ∨ Relation.ReflTransGen f.edge y x
+'Ladder.ParentForest.comparable' does not depend on any axioms
+Ladder.ParentForest.allLevels {D : Set Ladder.V} {h : ℕ} (f : Ladder.ParentForest D h) (y : Ladder.V) (hy : y ∈ D)
+  (i : ℕ) (lt : i < f.lev y) : ∃ x ∈ D, Relation.ReflTransGen f.edge x y ∧ f.lev x = i
+'Ladder.ParentForest.allLevels' depends on axioms: [propext, Quot.sound]
+def Ladder.ParentForest.toAncestor : {D : Set Ladder.V} → {h : ℕ} → Ladder.ParentForest D h → Ladder.Forest D h :=
+fun {D} {h} f =>
+  { anc := Relation.ReflTransGen f.edge, lev := f.lev, refl := ⋯, trans := ⋯, chain := ⋯, strict := ⋯, levels := ⋯,
+    height := ⋯, edges := ⋯ }
+Ladder.ParentForest.toAncestor {D : Set Ladder.V} {h : ℕ} (f : Ladder.ParentForest D h) : Ladder.Forest D h
+'Ladder.ParentForest.toAncestor' depends on axioms: [propext, Quot.sound]
+Ladder.parent_iff (D : Set Ladder.V) (h : ℕ) : Nonempty (Ladder.ParentForest D h) ↔ Nonempty (Ladder.Forest D h)
+'Ladder.parent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.parentDepth_eq (D : Set Ladder.V) : Ladder.parentDepth D = Ladder.treeDepth D
+'Ladder.parentDepth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.optima {n : ℕ} (hn : 0 < n) (a : ℕ) :
+  IsLeast {q | Ladder.Colourable (Ladder.band a n) q} (Ladder.U n) ∧
+    IsLeast {h | Nonempty (Ladder.Forest (Ladder.band a n) h)} (Ladder.U n)
+'Ladder.optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.exactValues {n : ℕ} (hn : 0 < n) (a : ℕ) :
+  Ladder.linearNumber (Ladder.band a n) = Ladder.U n ∧
+    Ladder.treeDepth (Ladder.band a n) = Ladder.U n ∧ Ladder.parentDepth (Ladder.band a n) = Ladder.U n
+'Ladder.exactValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.ladder_equality (n : ℕ) (hn : 1 ≤ n) : Ladder.linearNumber (Ladder.band 0 n) = Ladder.treeDepth (Ladder.band 0 n)
+'Ladder.ladder_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.ladder_parent_equality (n : ℕ) (hn : 1 ≤ n) :
+  Ladder.linearNumber (Ladder.band 0 n) = Ladder.parentDepth (Ladder.band 0 n)
+'Ladder.ladder_parent_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.GraphColourable : {X : Type} → SimpleGraph X → ℕ → Prop :=
+fun {X} G q =>
+  ∃ c,
+    (∀ (x : X), c x < q) ∧ ∀ (p : List X), p ≠ [] → p.Nodup → List.IsChain G.Adj p → ∃ x ∈ p, ∀ y ∈ p, c y = c x → y = x
+Ladder.GraphColourable {X : Type} (G : SimpleGraph X) (q : ℕ) : Prop
+'Ladder.GraphColourable' does not depend on any axioms
+def Ladder.graphLinear : {X : Type} → SimpleGraph X → ℕ :=
+fun {X} G => sInf {q | Ladder.GraphColourable G q}
+Ladder.graphLinear {X : Type} (G : SimpleGraph X) : ℕ
+'Ladder.graphLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Ladder.GraphForest {X : Type} (G : SimpleGraph X) (h : ℕ) : Type
+number of parameters: 3
+fields:
+  Ladder.GraphForest.anc : X → X → Prop
+  Ladder.GraphForest.lev : X → ℕ
+  Ladder.GraphForest.refl : ∀ (x : X), self.anc x x
+  Ladder.GraphForest.trans : ∀ (x y z : X), self.anc x y → self.anc y z → self.anc x z
+  Ladder.GraphForest.chain : ∀ (x y z : X), self.anc x z → self.anc y z → self.anc x y ∨ self.anc y x
+  Ladder.GraphForest.strict : ∀ (x y : X), self.anc x y → x ≠ y → self.lev x < self.lev y
+  Ladder.GraphForest.levels : ∀ (y : X), ∀ i < self.lev y, ∃ x, self.anc x y ∧ self.lev x = i
+  Ladder.GraphForest.height : ∀ (x : X), self.lev x < h
+  Ladder.GraphForest.edges : ∀ (x y : X), G.Adj x y → self.anc x y ∨ self.anc y x
+constructor:
+  Ladder.GraphForest.mk {X : Type} {G : SimpleGraph X} {h : ℕ} (anc : X → X → Prop) (lev : X → ℕ)
+    (refl : ∀ (x : X), anc x x) (trans : ∀ (x y z : X), anc x y → anc y z → anc x z)
+    (chain : ∀ (x y z : X), anc x z → anc y z → anc x y ∨ anc y x)
+    (strict : ∀ (x y : X), anc x y → x ≠ y → lev x < lev y) (levels : ∀ (y : X), ∀ i < lev y, ∃ x, anc x y ∧ lev x = i)
+    (height : ∀ (x : X), lev x < h) (edges : ∀ (x y : X), G.Adj x y → anc x y ∨ anc y x) : Ladder.GraphForest G h
+Ladder.GraphForest {X : Type} (G : SimpleGraph X) (h : ℕ) : Type
+'Ladder.GraphForest' does not depend on any axioms
+def Ladder.graphDepth : {X : Type} → SimpleGraph X → ℕ :=
+fun {X} G => sInf {h | Nonempty (Ladder.GraphForest G h)}
+Ladder.graphDepth {X : Type} (G : SimpleGraph X) : ℕ
+'Ladder.graphDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Ladder.ProductGrid : (n : ℕ) → SimpleGraph (Fin 2 × Fin n) :=
+fun n => SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n
+Ladder.ProductGrid (n : ℕ) : SimpleGraph (Fin 2 × Fin n)
+'Ladder.ProductGrid' depends on axioms: [propext, Quot.sound]
+def Ladder.encode : {n : ℕ} → Fin 2 × Fin n → Ladder.V :=
+fun {n} x => (↑x.2, decide (↑x.1 = 1))
+Ladder.encode {n : ℕ} (x : Fin 2 × Fin n) : Ladder.V
+'Ladder.encode' does not depend on any axioms
+def Ladder.decode : {n : ℕ} → 0 < n → Ladder.V → Fin 2 × Fin n :=
+fun {n} hn v => (if v.2 = true then 1 else 0, if h : v.1 < n then ⟨v.1, h⟩ else ⟨0, hn⟩)
+Ladder.decode {n : ℕ} (hn : 0 < n) (v : Ladder.V) : Fin 2 × Fin n
+'Ladder.decode' depends on axioms: [propext]
+Ladder.encoded {n : ℕ} (x : Fin 2 × Fin n) : Ladder.encode x ∈ Ladder.band 0 n
+'Ladder.encoded' depends on axioms: [propext]
+Ladder.dec_enc {n : ℕ} (hn : 0 < n) (x : Fin 2 × Fin n) : Ladder.decode hn (Ladder.encode x) = x
+'Ladder.dec_enc' depends on axioms: [propext, Quot.sound]
+Ladder.enc_dec {n : ℕ} (hn : 0 < n) (v : Ladder.V) (hv : v ∈ Ladder.band 0 n) : Ladder.encode (Ladder.decode hn v) = v
+'Ladder.enc_dec' depends on axioms: [propext]
+Ladder.encode_inj {n : ℕ} (hn : 0 < n) : Function.Injective Ladder.encode
+'Ladder.encode_inj' depends on axioms: [propext, Quot.sound]
+Ladder.encode_edge {n : ℕ} (x y : Fin 2 × Fin n) :
+  (Ladder.ProductGrid n).Adj x y ↔ Ladder.Adj (Ladder.encode x) (Ladder.encode y)
+'Ladder.encode_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.decode_edge {n : ℕ} (hn : 0 < n) {v w : Ladder.V} (hv : v ∈ Ladder.band 0 n) (hw : w ∈ Ladder.band 0 n)
+  (e : Ladder.Adj v w) : (Ladder.ProductGrid n).Adj (Ladder.decode hn v) (Ladder.decode hn w)
+'Ladder.decode_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.transportChain {n : ℕ} (p : List (Fin 2 × Fin n)) :
+  List.IsChain Ladder.Adj (List.map Ladder.encode p) ↔ List.IsChain (Ladder.ProductGrid n).Adj p
+'Ladder.transportChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.productLower {n q : ℕ} (hn : 0 < n) (col : Ladder.GraphColourable (Ladder.ProductGrid n) q) : Ladder.U n ≤ q
+'Ladder.productLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.productColouring {n h : ℕ} (hn : 0 < n) (f : Ladder.Forest (Ladder.band 0 n) h) :
+  Ladder.GraphColourable (Ladder.ProductGrid n) h
+'Ladder.productColouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.Forest.toGrid : {n h : ℕ} →
+  0 < n → Ladder.Forest (Ladder.band 0 n) h → Ladder.GraphForest (Ladder.ProductGrid n) h :=
+fun {n h} hn f =>
+  { anc := fun x y => f.anc (Ladder.encode x) (Ladder.encode y), lev := fun x => f.lev (Ladder.encode x), refl := ⋯,
+    trans := ⋯, chain := ⋯, strict := ⋯, levels := ⋯, height := ⋯, edges := ⋯ }
+Ladder.Forest.toGrid {n h : ℕ} (hn : 0 < n) (f : Ladder.Forest (Ladder.band 0 n) h) :
+  Ladder.GraphForest (Ladder.ProductGrid n) h
+'Ladder.Forest.toGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.fromGrid : {n h : ℕ} →
+  0 < n → Ladder.GraphForest (Ladder.ProductGrid n) h → Ladder.Forest (Ladder.band 0 n) h :=
+fun {n h} hn f =>
+  { anc := fun x y => f.anc (Ladder.decode hn x) (Ladder.decode hn y), lev := fun x => f.lev (Ladder.decode hn x),
+    refl := ⋯, trans := ⋯, chain := ⋯, strict := ⋯, levels := ⋯, height := ⋯, edges := ⋯ }
+Ladder.fromGrid {n h : ℕ} (hn : 0 < n) (f : Ladder.GraphForest (Ladder.ProductGrid n) h) :
+  Ladder.Forest (Ladder.band 0 n) h
+'Ladder.fromGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.productValues (n : ℕ) (hn : 1 ≤ n) :
+  Ladder.graphLinear (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) = Ladder.U n ∧
+    Ladder.graphDepth (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) = Ladder.U n
+'Ladder.productValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.grid_equality (n : ℕ) (hn : 1 ≤ n) :
+  Ladder.graphLinear (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) =
+    Ladder.graphDepth (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n)
+'Ladder.grid_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.ExactClaim : Prop :=
+∀ (n : ℕ),
+  1 ≤ n →
+    Ladder.graphLinear (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) = Ladder.U n ∧
+      Ladder.graphDepth (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) = Ladder.U n
+Ladder.ExactClaim : Prop
+'Ladder.ExactClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ladder.EqualityClaim : Prop :=
+∀ (n : ℕ),
+  1 ≤ n →
+    Ladder.graphLinear (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n) =
+      Ladder.graphDepth (SimpleGraph.pathGraph 2 □ SimpleGraph.pathGraph n)
+Ladder.EqualityClaim : Prop
+'Ladder.EqualityClaim' depends on axioms: [propext, Classical.choice, Quot.sound]

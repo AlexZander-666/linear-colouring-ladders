@@ -1,0 +1,77 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "cd9f8665785d8592c7cfc360ccf74d1582ff26de",
+  "source_repo": "AlexZander-666/linear-colouring-ladders",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "8e3abcd7c2ea95551b3018452d3d49f90adc8a26c43ac666a390192c5ceea59d",
+  "claims": [
+    {
+      "claim_id": "ladder-two-rows",
+      "natural_statement": "For every positive integer n, the linear chromatic number and treedepth of the Cartesian product of the paths on 2 and n vertices both equal U(n), where U(1)=2, U(2)=3 and U(n)=2+U(floor((n-1)/2)) for n>=3.",
+      "statement_hash": "60f69edc81f8526542cd6733f3dee535235111f038528b449b7d506fbe8a0a29",
+      "proof_declaration": "Ladder.productValues",
+      "canonical_declaration": "Ladder.ExactClaim",
+      "lean_file": "lean/LadderGrid.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "kernel_log": "verification/kernel.log",
+  "kernel_log_sha256": "1ab70a376ab1a4e3de4d9bce25b35311a103446d0ffbcb4298ddeeb57c102525",
+  "project_source_sha256": {
+    "lean/Audit.lean": "89231508b805fd14c2c6b708d933644509d57c2ce3ee31362e3a9a1f863e92fc",
+    "lean/Contract.lean": "e57c4ddda8758802978ee2e0587e60353ff6f230ddb8462cd36f1c7dbc8842f9",
+    "lean/Ladder.lean": "b9586e6f622ca7b0aae9ad246bd131211a3c57fd871bf8df6b3a6ae7fb940d2b",
+    "lean/LadderBase.lean": "41c4b1cf9f5b2b4c8e525795a3887dc0d9a014d84b77bc0d2dece19f7b878b88",
+    "lean/LadderForest.lean": "8fc8be5f38b24af36ea624d1928e22923a7ea6390141620f0c97c5474178a825",
+    "lean/LadderGrid.lean": "c947dbb611eba5951babfaf4273173ddb80c53aef7688e750e40bd9df362087a",
+    "lean/LadderLower.lean": "f1ecc71458eaf9546f6b3f3fc15ed42196d52cec05b18b4601628e908369ff01",
+    "lean/LadderParent.lean": "bd3d3a415a8f19bf55776f6edd96884017e08ad00029f2cb2be0b391e0478f10",
+    "lean/LadderPath.lean": "f843a7e5d2b2717bfba1e060abd8c65d6d13343273a33114b1d9d9c2ed251415",
+    "lean/LadderUpper.lean": "e66a9ea26280c6c5e8565741db1308243549de1b95c2ee70fab7f30887e749b3",
+    "lean/expected.log": "7e97f80c13a64e15f8357d9325150a47a76390ba98574457ba672b302e450685",
+    "lean/lake-manifest.json": "92a4cdd227d7199a2579e7b8b7359752fa8706d68a2c9583c81690467ae82eee",
+    "lean/lakefile.toml": "55addac11c5e160ca9383836bb7421a031149908a373d60cd7db530c437911a8",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lean/replay.py": "4eb2a95c89e1c1643b69411dc13c8188521e7492aec2060db0b6625a97e65db5"
+  },
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "local_replay_modules": [
+    "LadderBase",
+    "LadderPath",
+    "LadderLower",
+    "LadderForest",
+    "LadderUpper",
+    "LadderParent",
+    "Ladder",
+    "LadderGrid",
+    "Contract",
+    "Audit"
+  ],
+  "project_module_count": 10,
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false
+  },
+  "python": "3.12.3",
+  "git": "git version 2.43.0",
+  "device": "NVIDIA DGX Spark, aarch64, single CPU thread",
+  "toolchain": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "All original modules plus Contract and Audit, using pinned prebuilt external dependencies. The repository field identifies the intended destination only."
+}

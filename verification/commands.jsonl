@@ -1,0 +1,21 @@
+{"utc": "2026-12-27T06:08:28.988738+00:00", "argv": ["lean", "--version"], "exit": 0, "elapsed": 0.053, "user": 0.0258, "sys": 0.0099}
+{"utc": "2026-12-27T06:08:29.042930+00:00", "argv": ["lean", "-j1", "-o", "LadderBase.olean", "LadderBase.lean"], "exit": 0, "elapsed": 0.9467, "user": 0.6691, "sys": 0.2761}
+{"utc": "2026-12-27T06:08:29.990327+00:00", "argv": ["lean", "-j1", "-o", "LadderPath.olean", "LadderPath.lean"], "exit": 0, "elapsed": 2.5762, "user": 2.2389, "sys": 0.3321}
+{"utc": "2026-12-27T06:08:32.567245+00:00", "argv": ["lean", "-j1", "-o", "LadderLower.olean", "LadderLower.lean"], "exit": 0, "elapsed": 1.2868, "user": 1.0132, "sys": 0.2708}
+{"utc": "2026-12-27T06:08:33.854621+00:00", "argv": ["lean", "-j1", "-o", "LadderForest.olean", "LadderForest.lean"], "exit": 0, "elapsed": 0.9488, "user": 0.6747, "sys": 0.2709}
+{"utc": "2026-12-27T06:08:34.804053+00:00", "argv": ["lean", "-j1", "-o", "LadderUpper.olean", "LadderUpper.lean"], "exit": 0, "elapsed": 1.8019, "user": 1.5422, "sys": 0.2572}
+{"utc": "2026-12-27T06:08:36.606485+00:00", "argv": ["lean", "-j1", "-o", "LadderParent.olean", "LadderParent.lean"], "exit": 0, "elapsed": 1.2633, "user": 0.9168, "sys": 0.3402}
+{"utc": "2026-12-27T06:08:37.870189+00:00", "argv": ["lean", "-j1", "-o", "Ladder.olean", "Ladder.lean"], "exit": 0, "elapsed": 0.9816, "user": 0.6471, "sys": 0.3246}
+{"utc": "2026-12-27T06:08:38.852496+00:00", "argv": ["lean", "-j1", "-o", "LadderGrid.olean", "LadderGrid.lean"], "exit": 0, "elapsed": 1.3961, "user": 0.8622, "sys": 0.4657}
+{"utc": "2026-12-27T06:08:40.248959+00:00", "argv": ["lean", "-j1", "-o", "Contract.olean", "Contract.lean"], "exit": 0, "elapsed": 0.8276, "user": 0.5201, "sys": 0.3023}
+{"utc": "2026-12-27T06:08:41.077126+00:00", "argv": ["lean", "-j1", "-o", "Audit.olean", "Audit.lean"], "exit": 0, "elapsed": 1.6016, "user": 1.1958, "sys": 0.3969}
+{"utc": "2026-12-27T06:08:42.680200+00:00", "argv": ["leanchecker", "-v", "LadderBase"], "exit": 0, "elapsed": 1.825, "user": 0.6552, "sys": 1.1591}
+{"utc": "2026-12-27T06:08:44.505470+00:00", "argv": ["leanchecker", "-v", "LadderPath"], "exit": 0, "elapsed": 1.8621, "user": 0.7911, "sys": 1.0581}
+{"utc": "2026-12-27T06:08:46.367872+00:00", "argv": ["leanchecker", "-v", "LadderLower"], "exit": 0, "elapsed": 1.9148, "user": 0.7015, "sys": 1.2007}
+{"utc": "2026-12-27T06:08:48.282966+00:00", "argv": ["leanchecker", "-v", "LadderForest"], "exit": 0, "elapsed": 1.321, "user": 0.4053, "sys": 0.9051}
+{"utc": "2026-12-27T06:08:49.604213+00:00", "argv": ["leanchecker", "-v", "LadderUpper"], "exit": 0, "elapsed": 1.9577, "user": 0.9067, "sys": 1.0331}
+{"utc": "2026-12-27T06:08:51.562197+00:00", "argv": ["leanchecker", "-v", "LadderParent"], "exit": 0, "elapsed": 1.6828, "user": 0.6314, "sys": 1.0378}
+{"utc": "2026-12-27T06:08:53.245309+00:00", "argv": ["leanchecker", "-v", "Ladder"], "exit": 0, "elapsed": 1.5055, "user": 0.5014, "sys": 0.9925}
+{"utc": "2026-12-27T06:08:54.751122+00:00", "argv": ["leanchecker", "-v", "LadderGrid"], "exit": 0, "elapsed": 2.0506, "user": 0.7552, "sys": 1.2807}
+{"utc": "2026-12-27T06:08:56.802154+00:00", "argv": ["leanchecker", "-v", "Contract"], "exit": 0, "elapsed": 1.9862, "user": 0.6114, "sys": 1.3598}
+{"utc": "2026-12-27T06:08:58.788717+00:00", "argv": ["leanchecker", "-v", "Audit"], "exit": 0, "elapsed": 1.6367, "user": 0.5646, "sys": 1.0542}

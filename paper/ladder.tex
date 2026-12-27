@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{17485C}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Linear colouring and treedepth of ladders},pdfauthor={Bowen Zuo and Xiaojuan Luo}]{hyperref}
+\newcommand{\lin}{\chi_{\mathrm{lin}}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\prodg}{\mathbin{\square}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Linear colouring and treedepth of ladders\par}
+\medskip
+{\large Bowen Zuo and Xiaojuan Luo\par}
+\smallskip
+{\small East China University of Science and Technology\\
+\href{mailto:blackwhitez246@gmail.com}{blackwhitez246@gmail.com}\quad
+\href{mailto:luoxj@ecust.edu.cn}{luoxj@ecust.edu.cn} (corresponding author)}
+\end{center}
+\begin{abstract}
+We determine the linear chromatic number of every two-row ladder.
+In any linear colouring of a ladder of width at least three, one of
+two prescribed end blocks uses at least two fewer colours than the
+whole ladder. To prove this, we join paths through the blocks after
+deleting one vertex from each. The path can skip vertices in the
+middle. A matching treedepth construction allows an extra leaf at each
+end, with the attachment rows determined by parity.
+\end{abstract}
+\sect{1\quad The two-row case}
+Write $L_n=P_2\prodg P_n$ for the Cartesian product of paths on two
+and $n$ vertices. Its vertices are $(r,i)$ with $r\in\{0,1\}$ and
+$1\le i\le n$. Edges join vertices that differ by one in exactly one
+coordinate and agree in the other. A vertex colouring is \emph{linear}
+if on every nonempty simple path some colour occurs exactly once.
+Paths may have chords. Write $\lin(G)$ for the minimum number of
+colours. The treedepth $\td(G)$ is the least height of a rooted forest
+on $V(G)$ in which the ends of every edge of $G$ are comparable by
+ancestry. Height counts vertices on a longest root-to-leaf path.
+\begin{theorem}\label{thm}
+For every integer $n\ge1$,
+\[
+ \lin(L_n)=\td(L_n)=U(n),\qquad
+ U(n)=\begin{cases}
+ 2&n=1,\\
+ 3&n=2,\\
+ 2+U(\lfloor(n-1)/2\rfloor)&n\ge3.
+ \end{cases}
+\]
+\end{theorem}
+This answers the two-row case of Fath-Tabar and Alikhani's
+Question~1~\cite{FA}. They give a finite test, small examples and
+$\td(L_n)\le 2\lin(L_n)-2$ in Theorem~7.6, Table~2 and Theorem~8.3.
+The question for unrestricted rectangles goes beyond the result here.
+
+Chang, Kuo and Lin~\cite{CKL} studied the vertex ranking number of
+ladders. A ranking requires a higher label between any two equal
+labels on a path. This parameter equals treedepth. Indeed, label
+a covering forest in decreasing order of level, using one label per
+level. On any path, a vertex of minimum level is an ancestor of every
+vertex on the path. To see this, walk outwards from that vertex.
+Each next vertex is comparable with the current one, and an upward
+step cannot go above the minimum level. Thus the minimum level is
+unique on every path, as required. Conversely, in each connected
+component the largest rank occurs once. Make its vertex the root and
+recurse on the remaining components. Each step removes a rank, giving
+the claimed height bound. In particular $\lin(G)\le\td(G)$. The
+lower bound below allows the unique colour to depend on the path
+with no ordering of colours.
+
+\newpage
+\sect{2\quad A path through both ends}
+For $n\ge3$ put $m=\lfloor(n-1)/2\rfloor$ and $d=n-2m$, so $m\ge1$
+and $d\in\{1,2\}$. Split the ladder into its first $m$ columns $A$,
+the middle $d$ columns $D$, and its last $m$ columns $B$.
+We identify a block with its vertex set.
+
+\begin{lemma}\label{path}
+Delete any vertex of a two-row ladder of width $m\ge1$. The remaining
+vertices admit a spanning path from the first to the last column.
+\end{lemma}
+\begin{proof}
+Let the missing vertex lie in column $i$. Start at its surviving
+partner. To extend to the left, enter column $i-1$ horizontally
+if present, cross its rung, and repeat to the first column. Extend
+from the same starting vertex to the right by the analogous rule.
+The two extensions have only their starting vertex in common.
+Reverse the first and concatenate at that vertex. Each intact column
+is visited at both of its vertices. An extension can have length zero,
+and when $m=1$ the path consists of one vertex.
+\end{proof}
+
+\begin{lemma}\label{saving}
+In any linear colouring of $L_n$ using $q$ colours, at least one of
+$A$ and $B$ uses at most $q-2$ colours.
+\end{lemma}
+\begin{proof}
+For $n\ge2$ there are two colours each occurring exactly once on
+$L_n$, by the Hamiltonian observation of~\cite[Lemma~6.2]{FA}.
+They credit the method to their reference~[5]. Indeed the two horizontal rows and the extreme rungs form a spanning
+cycle. Remove one edge to get a spanning path. One singleton colour
+$x$ occurs at just one vertex $u$. Removing $u$ from the original
+cycle gives a path on all the other vertices. A singleton colour $y$ on that path
+is different from $x$ and is unique on the whole ladder, say at $v$.
+
+If an end block avoids both vertices, it misses both colours. Otherwise
+each end contains one of the two vertices, say $u\in A$ and $v\in B$ after relabelling.
+For our fixed colouring let $C(X)$ denote the set of colours on $X$
+and write $C=C(V(L_n))$. Suppose that each end uses at least $q-1$
+colours. Since $A$ misses $y$ and $B$ misses $x$, we have
+\[
+ C(A\setminus\{u\})=C(B\setminus\{v\})=C\setminus\{x,y\},
+ \qquad C(D)\subseteq C\setminus\{x,y\}.
+\]
+
+Apply Lemma~\ref{path} separately at the two ends. Join the inner
+endpoints of the paths across $D$. Enter the first middle column
+horizontally. If the two endpoint rows differ, cross the rung in this
+column. Continue horizontally into the right block. The joining segment
+uses distinct middle vertices even when $d=1$, and its interior is
+disjoint from both end paths.
+
+Every colour on the resulting simple path occurs in both punctured
+blocks. Thus it occurs at least twice, a contradiction.
+\end{proof}
+The path need not visit all of $D$, and the end block using fewer
+colours may still contain one of $u,v$. Since restricting to a block
+preserves linearity, Lemma~\ref{saving} yields
+\begin{equation}\label{rec}
+ \lin(L_n)\ge 2+\lin(L_m).
+\end{equation}
+\newpage
+\sect{3\quad A forest with room at the ends}
+For rows $a,b\in\{0,1\}$ attach a new leaf to $(a,1)$ and another
+to $(b,n)$. Write $\oplus$ for addition modulo two. Call this choice
+of rows admissible when
+\[
+ b=a\oplus((n-1)\bmod 2).
+\]
+Thus odd widths use the same row and even widths use opposite rows.
+
+\begin{lemma}\label{padding}
+For every $n\ge1$ and admissible choice of rows, every induced subgraph
+of the ladder with the two attached leaves has treedepth at most $U(n)$.
+\end{lemma}
+\begin{proof}
+We use strong induction on $n$. A vertex can be restored as a root
+above a forest for the remaining vertices, increasing the height by at
+most one and covering every edge incident with the restored vertex.
+If the vertex is absent from the induced subgraph, skip this operation.
+Forests on parts with no edges between them can be placed side by side,
+taking the maximum of the heights. The empty forest has height zero.
+
+For $n=1$ both leaves attach at the same vertex. Deleting it leaves
+only isolated vertices. For $n=2$ the attachments are opposite corners
+of a four-cycle. Deleting both corners again leaves only isolated
+vertices. This gives the two base bounds.
+
+For $n\ge3$ use $m,d$ as in Section~2 and set
+$t=a\oplus((m-1)\bmod 2)$. The following deletions refer to the
+full graph before restriction to the chosen subset.
+
+\smallskip
+\noindent\textbf{One middle column.}
+Delete both its vertices. The sides are separated. Since $b=a$,
+the left and right sides fit the width-$m$ construction for row
+pairs $(a,t)$ and $(t,a)$ respectively, with the inner leaf omitted
+on each side. Both pairs are admissible.
+
+\smallskip
+\noindent\textbf{Two middle columns.}
+Retain row $t$ in the first middle column and row $1-t$ in the
+second, deleting the two other middle vertices. The retained
+vertices are in different rows, so they are nonadjacent. Each has
+only one possible neighbour left, the inner corner of its own side.
+They serve as the two inner leaves. Here $b=1-a$, and the pairs
+$(a,t)$ and $(1-t,1-a)$ are admissible for width $m$, since
+complementing both rows preserves whether they agree.
+
+In either case the two parts after restriction are induced subgraphs
+of admissible smaller graphs. Each has a covering forest of height
+at most $U(m)$. Combine the forests and restore the deleted vertices
+in reverse order to obtain height at most $U(m)+2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Omitting both outer leaves in Lemma~\ref{padding} gives $\td(L_n)\le U(n)$.
+The single edge $L_1$ needs two colours. The four-cycle $L_2$ has
+two globally singleton colours by the cycle argument, and its remaining
+vertices require at least one further colour. These lower bounds match
+$U(1),U(2)$. For $n\ge3$, strong induction and~\eqref{rec} give
+\[
+ U(n)=2+U(m)\le 2+\lin(L_m)\le\lin(L_n)\le\td(L_n)\le U(n).
+ \qedhere
+\]
+\end{proof}
+\newpage
+\sect{4\quad Formal verification}
+The accompanying Lean~4 development proves Theorem~\ref{thm} on
+the Cartesian product of the two path graphs in Mathlib.
+The two main results are\par\centerline{\texttt{Ladder.productValues} and
+\texttt{Ladder.grid\_equality}.}\noindent Both take a natural number $n$ and only the
+hypothesis $1\le n$. The first identifies both minima with $U(n)$.
+The second states the equality directly. The extension $U(0)=0$
+makes the recursive function total.
+
+\paragraph{Paths and colours.}
+A path is a nonempty list of distinct vertices with adjacent
+successive entries. For every such list a colouring must supply a
+vertex whose colour is shared by no other vertex on the list.
+Colours at the graph interface are natural numbers less than $q$.
+Any finite set of $q$ labels can be numbered this way. The proof
+works internally with a finite palette, which can include unused
+labels, and shows that two distinct labels can be removed on one
+end. It obtains the second globally unique colour by applying
+Lemma~\ref{path} to the whole ladder after the first deletion.
+
+\paragraph{Forests and minima.}
+The formal forest records a reflexive ancestor relation and levels
+starting at zero. The ancestors of a vertex form a chain with strictly
+increasing levels and no missing levels from the root. Thus each
+nonroot vertex has a unique parent one level above it. The module
+\texttt{LadderParent} verifies the correspondence with parent edges.
+The coordinate maps preserve and reflect adjacency on the ladder.
+The proofs exhibit a colouring and a forest of the stated sizes
+and bound all other feasible sizes from below before taking infima.
+No numerical search is a premise of the equality.
+
+\paragraph{Scope.}
+The formal argument establishes the two parameters directly. The
+historical comparison with vertex rankings in Section~1 is background.
+The proof uses no external formula for the rank number.
+
+\paragraph{Contributions and assistance.}
+Bowen Zuo provided the ideas, decisions and methods, and coordinated
+the research. Xiaojuan Luo oversaw the research direction.
+AI assistance included developing the proof exposition in Sections~2
+and~3, writing the Lean code and running verification checks.
+\begin{thebibliography}{2}
+\bibitem{CKL} C.-W. Chang, D. Kuo and H.-C. Lin.
+Ranking numbers of graphs.
+\emph{Information Processing Letters} \textbf{110} (2010), 711--716.
+\href{https://doi.org/10.1016/j.ipl.2010.05.025}{doi:10.1016/j.ipl.2010.05.025}.
+\bibitem{FA} G. H. Fath-Tabar and S. Alikhani.
+Linear Colourings and Treedepth of Graph Products.
+\href{https://arxiv.org/abs/2612.31388v1}{arXiv:2612.31388v1} (18 December 2026).
+\end{thebibliography}
+\end{document}

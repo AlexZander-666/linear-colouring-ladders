@@ -1,6 +1,6 @@
 import Contract
 
-/-! Public definitions, theorem signatures, and transitive axiom reports. -/
+/-! Public definitions, theorem signatures, and reports of transitive axioms. -/
 
 #print Ladder.V
 #check Ladder.V
